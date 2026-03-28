@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#7c3aed" />
+  <title>Baby Pop & Play</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="top-bar" aria-hidden="true">
+      <button type="button" id="btn-sound" class="icon-btn" aria-label="Toggle sounds">🔊</button>
+      <h1 class="logo">Pop &amp; Play</h1>
+      <button type="button" id="btn-help" class="icon-btn" aria-label="How to play">❓</button>
+    </header>
+
+    <section id="screen-start" class="screen screen--start">
+      <div class="start-card">
+        <p class="start-emoji" aria-hidden="true">🎈✨🧸</p>
+        <h2 class="start-title">Match the bubbles!</h2>
+        <p class="start-sub">Each level lasts <strong>1 minute</strong>. Match pairs as fast as you can—higher levels spawn bubbles faster. Clear at least <strong>50%</strong> of the bubbles that appear to unlock the next level.</p>
+        <p class="start-last hidden" id="last-score-line" aria-live="polite"></p>
+        <button type="button" id="btn-play" class="btn-primary">Play</button>
+      </div>
+    </section>
+
+    <section id="screen-game" class="screen screen--game hidden" aria-hidden="true">
+      <div id="game-hud" class="game-hud hidden" aria-hidden="true">
+        <div class="game-hud__meta">
+          <span class="game-hud__level" id="level-label">Level 1</span>
+          <span class="game-hud__timer" id="timer-display" role="timer" aria-live="polite">1:00</span>
+          <span class="game-hud__planned" id="level-planned-line">—</span>
+        </div>
+        <div class="game-hud__score" role="status" aria-live="polite">
+          Matches: <strong id="score-value">0</strong>
+        </div>
+        <button type="button" id="btn-quit" class="btn-quit">Quit</button>
+      </div>
+      <div id="playfield" class="playfield"></div>
+      <div id="particles" class="particles" aria-hidden="true"></div>
+      <p class="hint" id="hint-text">Match same emojis before time runs out!</p>
+    </section>
+
+    <div id="modal-result" class="modal modal--result hidden" role="dialog" aria-modal="true" aria-labelledby="result-title" aria-hidden="true">
+      <div class="modal__card modal__card--result">
+        <h3 id="result-title">Time’s up!</h3>
+        <p class="result-summary" id="result-summary"></p>
+        <ul class="result-stats" id="result-stats" aria-label="Level results"></ul>
+        <div class="result-actions">
+          <button type="button" id="btn-result-next" class="btn-primary hidden">Next level</button>
+          <button type="button" id="btn-result-retry" class="btn-secondary">Retry level</button>
+          <button type="button" id="btn-result-menu" class="btn-secondary btn-secondary--ghost">Back to menu</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-help" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div class="modal__card">
+        <h3 id="help-title">For grown-ups</h3>
+        <p>This game is for babies about 12 months and up. Sit together and let them tap the screen. Each level is 1 minute with faster bubbles on higher levels. To pass a level, at least half of the bubbles that appeared must be cleared by matching pairs. Quit saves your last match count on this device.</p>
+        <button type="button" id="btn-help-close" class="btn-primary">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
